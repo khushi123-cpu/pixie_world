@@ -1,4 +1,4 @@
-const ENDPOINT = "https://ai.gateway.lovable.dev/v1/chat/completions";
+const ENDPOINT = process.env["LOVABLE_API_KEY"];
 const MODEL = "google/gemini-3-flash";
 
 type Schema = Record<string, unknown>;
@@ -19,6 +19,8 @@ export async function geminiJson<T>(prompt: string, responseSchema: Schema): Pro
   const key = process.env["LOVABLE_API_KEY"];
   if (!key) throw new Error("LOVABLE_API_KEY is not configured");
 
+  if (!ENDPOINT) throw new Error("LOVABLE_API_URL is not configured");
+  
   const res = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
